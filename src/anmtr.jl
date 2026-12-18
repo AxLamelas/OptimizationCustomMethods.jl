@@ -542,7 +542,7 @@ function SciMLBase.__solve(cache::OptimizationCache{O}) where {O <: AdaptiveNonM
             copyto!(cand,x)
             cand .+= p
 
-            if Δ <= sqrt(eps(zero(uType))) || x == cand
+            if Δ <= sqrt(eps(one(uType))) || x == cand
                 retcode = ReturnCode.StalledSuccess
                 stop = true
                 break

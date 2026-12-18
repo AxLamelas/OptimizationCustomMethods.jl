@@ -580,7 +580,7 @@ function SciMLBase.__solve(cache::OptimizationCache{O}) where {O <: SelfAdaptive
 			copyto!(cand,x)
 			cand .+= p
 
-			if Δ <= sqrt(eps(zero(uType))) || x == cand
+			if Δ <= sqrt(eps(one(uType))) || x == cand
 				if n_resets >= max_resets
 					retcode = ReturnCode.StalledSuccess
 					stop = true
